@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Malaika Irfan — Portfolio</title>
+  <meta name="description" content="Portfolio / personal page for Malaika Irfan" />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef6;background:linear-gradient(180deg,#071126 0%, #071726 100%);}
+    .container{max-width:var(--maxw);margin:40px auto;padding:24px}
+
+    header{display:flex;gap:20px;align-items:center;background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+    .avatar{width:110px;height:110px;border-radius:14px;flex:0 0 110px;background:linear-gradient(135deg,var(--accent),#2dd4bf);display:grid;place-items:center;font-weight:700;color:#021026}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    nav.controls{margin-left:auto;display:flex;gap:8px;align-items:center}
+    button.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer}
+    button.primary{background:var(--accent);border:none;color:white}
+
+    main{display:grid;grid-template-columns:1fr 380px;gap:20px;margin-top:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px}
+    section h2{margin:0 0 12px 0;font-size:1.1rem}
+
+    .about{line-height:1.6;color:#dbeafe}
+    .typing{color:var(--accent);font-weight:600}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{flex:1 1 140px}
+    .bar{height:10px;background:var(--glass);border-radius:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#06b6d4)}
+
+    .projects{display:grid;gap:12px}
+    .proj{display:flex;gap:12px;align-items:center}
+    .proj .meta{flex:1}
+
+    aside .contact{display:flex;flex-direction:column;gap:10px}
+    .socials{display:flex;gap:8px}
+    .chip{padding:8px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-size:0.9rem}
+
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef6}
+    form label{font-size:0.85rem;color:var(--muted)}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    @media (max-width:900px){main{grid-template-columns:1fr} .avatar{width:88px;height:88px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar" aria-hidden="true">MI</div>
+      <div>
+        <h1>Malaika Irfan</h1>
+        <p class="lead">Junior Web Developer · Student · Curious about OS & systems programming</p>
+        <p style="margin:6px 0 0" class="lead">Location: Pakistan • Email: <span class="chip">malaika@example.com</span></p>
+      </div>
+
+      <nav class="controls" aria-label="Primary controls">
+        <button id="toggleTheme" class="btn" title="Toggle theme">Toggle theme</button>
+        <button class="btn primary" onclick="scrollToContact()">Contact me</button>
+      </nav>
+    </header>
+
+    <main>
+      <div>
+        <section class="card about-section">
+          <h2>About</h2>
+          <p class="about">Hi — I'm <strong>Malaika</strong>. I build simple, usable web experiences and I'm learning systems & operating systems. I enjoy building small tools, tinkering with emulators (emu8086), and exploring full-stack projects. <span class="typing" id="typedRole">student • web developer</span></p>
+        </section>
+
+        <section class="card" aria-labelledby="skills-heading" style="margin-top:12px">
+          <h2 id="skills-heading">Skills</h2>
+          <div class="skills">
+            <div class="skill">
+              <div style="font-weight:600">HTML & CSS</div>
+              <div class="bar" aria-hidden="true"><i style="width:92%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="font-weight:600">JavaScript</div>
+              <div class="bar"><i style="width:80%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="font-weight:600">Linux / Ubuntu</div>
+              <div class="bar"><i style="width:74%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="font-weight:600">Git & GitHub</div>
+              <div class="bar"><i style="width:78%"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h2>Projects</h2>
+          <div class="projects">
+            <article class="proj">
+              <div class="meta">
+                <strong>Interactive Prompt Builder (Web)</strong>
+                <div style="color:var(--muted);font-size:0.95rem">HTML · JS · Tailwind — A tool to craft prompts and preview outputs for web dev concepts.</div>
+              </div>
+              <div><a class="chip" href="#">View</a></div>
+            </article>
+
+            <article class="proj">
+              <div class="meta">
+                <strong>emu8086 Assemblies</strong>
+                <div style="color:var(--muted);font-size:0.95rem">Assembly experiments and small programs for learning low-level concepts.</div>
+              </div>
+              <div><a class="chip" href="#">Code</a></div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <h2>Contact & Links</h2>
+          <div class="contact">
+            <div class="socials">
+              <a class="chip" href="#">GitHub</a>
+              <a class="chip" href="#">LinkedIn</a>
+            </div>
+            <div style="margin-top:8px"><strong>Email</strong><div class="chip">malaika@example.com</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>Say hi</h2>
+          <form id="contactForm">
+            <label for="name">Name</label>
+            <input id="name" required placeholder="Your name" />
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Hello!" required></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button type="submit" class="btn primary">Send</button>
+              <button type="button" class="btn" onclick="resetForm()">Reset</button>
+            </div>
+            <p id="formMsg" style="margin:8px 0 0;color:var(--muted)"></p>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Made with ❤️ • A simple portfolio template — edit this page to add more projects or update contact info.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Small interactive bits: typing role, theme toggle, form handling
+    (function(){
+      const roles = ['Student', 'Web Developer', 'Systems enthusiast', 'Open to learning'];
+      let i=0, si=0; const el = document.getElementById('typedRole');
+      function type(){
+        const current = roles[i];
+        el.textContent = current.slice(0, si);
+        si++;
+        if(si>current.length){ setTimeout(()=>{si=0;i=(i+1)%roles.length;type();},800); }
+        else setTimeout(type, 110);
+      }
+      type();
+
+      // Theme toggle (light/dark)
+      const btn = document.getElementById('toggleTheme');
+      btn.addEventListener('click', ()=>{
+        document.documentElement.style.setProperty('--bg', document.documentElement.style.getPropertyValue('--bg') ? '' : '');
+        document.body.classList.toggle('light');
+        if(document.body.classList.contains('light')){
+          document.body.style.background = 'linear-gradient(180deg,#f6f9ff,#eef6ff)';
+          document.body.style.color = '#07142a';
+        } else {
+          document.body.style.background = 'linear-gradient(180deg,#071126,#071726)';
+          document.body.style.color = '#e6eef6';
+        }
+      });
+
+      // Contact form
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const msg = document.getElementById('message').value.trim();
+        if(!name || !msg){ document.getElementById('formMsg').textContent = 'Please fill required fields.'; return; }
+        document.getElementById('formMsg').textContent = 'Thanks, ' + name + '! (This demo does not actually send email.)';
+        form.reset();
+      });
+      window.resetForm = ()=>{ form.reset(); document.getElementById('formMsg').textContent=''; }
+      window.scrollToContact = ()=>{ document.getElementById('name').scrollIntoView({behavior:'smooth',block:'center'}); }
+    })();
+  </script>
+</body>
+</html>
